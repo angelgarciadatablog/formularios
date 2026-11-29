@@ -11,16 +11,18 @@ Los formularios personalizados se reemplazaron por **Google Forms** por dos razo
 
 ## Dependencias que siguen vivas
 
-Al archivar el repo **no se borró nada fuera de él**. Estas piezas siguen existiendo y se dejan a propósito hasta que haga falta ordenar:
+Estas piezas quedan fuera del repo. Las que siguen vivas se dejan a propósito hasta que haga falta ordenar:
 
 | Pieza | Dónde vive | Estado |
 |---|---|---|
-| Página publicada | GitHub Pages → `https://www.angelgarciadatablog.com/formularios/taller-amigos-pucp/` | Sigue en línea mientras Pages esté activo en este repo |
-| Backend | Apps Script `formularios-backend` (cuenta datablog, script.google.com). Copia en [`apps-script/Code.gs`](apps-script/Code.gs) | Implementación `/exec` activa: **se conserva** |
+| Página publicada | GitHub Pages → `https://www.angelgarciadatablog.com/formularios/taller-amigos-pucp/` | **Apagada** (Pages desactivado el 2026-11-28) |
+| Backend | Apps Script `formularios-backend` (cuenta datablog, script.google.com) | **Eliminado**: la URL `/exec` de `assets/form.js` da 404. El código se conserva en [`apps-script/Code.gs`](apps-script/Code.gs) |
 | Datos | BigQuery `datablog-datasets-360.formularios.respuestas` (6 filas del formulario `taller-amigos-pucp`) | **Se conserva**. La cuenta datablog mantiene el rol WRITER sobre el dataset |
 | Exclusión en GTM | `RUTAS_EXCLUIDAS = ['/links/', '/formularios/']` en el tag del popup (`GTM-KDXJ37SD`) | Inofensiva; puede quitarse cuando se limpie |
 
-**Para limpiar del todo algún día:** desactivar Pages (o borrar el repo) → archivar la implementación de `formularios-backend` y borrar el script → exportar las respuestas si hacen falta y borrar el dataset `formularios` → quitar `/formularios/` de `RUTAS_EXCLUIDAS` y publicar una versión nueva del contenedor.
+Como el backend ya no existe, **nada puede escribir en el dataset**: las respuestas guardadas quedan congeladas.
+
+**Para limpiar del todo algún día:** exportar las respuestas si hacen falta y borrar el dataset `formularios` → quitar `/formularios/` de `RUTAS_EXCLUIDAS` y publicar una versión nueva del contenedor → borrar este repo si ya no sirve como referencia.
 
 ---
 
