@@ -1,5 +1,31 @@
 # formularios
 
+> **Estado: ARCHIVADO (2026-11-28).** Ya no se crean formularios nuevos aquí.
+
+## Por qué se archivó
+
+Los formularios personalizados se reemplazaron por **Google Forms** por dos razones:
+
+1. **Mantenimiento y seguridad.** Este sistema exige mantener el HTML, el backend de Apps Script (lista blanca, honeypot, una implementación nueva por cada cambio) y los permisos sobre BigQuery. Con Google Forms todo eso lo gestiona Google.
+2. **Agilidad para ver las respuestas.** Aquí las respuestas solo se leen con SQL (`JSON_VALUE` sobre BigQuery). En Google Forms se ven al momento, en el resumen o en la Sheet vinculada.
+
+## Dependencias que siguen vivas
+
+Al archivar el repo **no se borró nada fuera de él**. Estas piezas siguen existiendo y se dejan a propósito hasta que haga falta ordenar:
+
+| Pieza | Dónde vive | Estado |
+|---|---|---|
+| Página publicada | GitHub Pages → `https://www.angelgarciadatablog.com/formularios/taller-amigos-pucp/` | Sigue en línea mientras Pages esté activo en este repo |
+| Backend | Apps Script `formularios-backend` (cuenta datablog, script.google.com). Copia en [`apps-script/Code.gs`](apps-script/Code.gs) | Implementación `/exec` activa: **se conserva** |
+| Datos | BigQuery `datablog-datasets-360.formularios.respuestas` (6 filas del formulario `taller-amigos-pucp`) | **Se conserva**. La cuenta datablog mantiene el rol WRITER sobre el dataset |
+| Exclusión en GTM | `RUTAS_EXCLUIDAS = ['/links/', '/formularios/']` en el tag del popup (`GTM-KDXJ37SD`) | Inofensiva; puede quitarse cuando se limpie |
+
+**Para limpiar del todo algún día:** desactivar Pages (o borrar el repo) → archivar la implementación de `formularios-backend` y borrar el script → exportar las respuestas si hacen falta y borrar el dataset `formularios` → quitar `/formularios/` de `RUTAS_EXCLUIDAS` y publicar una versión nueva del contenedor.
+
+---
+
+*Lo que sigue es la documentación original del sistema, como estaba antes de archivarlo.*
+
 Formularios personalizados de `angelgarciadatablog.com`, servidos con GitHub Pages bajo el dominio principal: cada carpeta `<slug>/` queda disponible en `https://www.angelgarciadatablog.com/formularios/<slug>/`.
 
 ## Arquitectura
